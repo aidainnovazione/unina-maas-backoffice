@@ -1,0 +1,91 @@
+<div class="p-4">
+  <div class="flex items-center justify-between mb-4">
+    <h3 class="text-lg font-semibold">
+      {{ 'ticket-manager.detail_title' | translate }}
+    </h3>
+    <button
+      type="button"
+      class="text-gray-400 hover:text-gray-600 transition-colors"
+      (click)="closed.emit()"
+      aria-label="Close"
+    >
+      <span class="material-icons">close</span>
+    </button>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3 mb-4">
+    <div>
+      <span class="text-sm text-gray-500">{{
+        'ticket-manager.user' | translate
+      }}</span>
+      <p class="font-medium">{{ userId() }}</p>
+    </div>
+    <div>
+      <span class="text-sm text-gray-500">{{
+        'ticket-manager.operator' | translate
+      }}</span>
+      <p class="font-medium">{{ operatorLabel() }}</p>
+    </div>
+    <div>
+      <span class="text-sm text-gray-500">{{
+        'ticket-manager.type' | translate
+      }}</span>
+      <p class="font-medium">{{ typeLabel() }}</p>
+    </div>
+    <div>
+      <span class="text-sm text-gray-500">{{
+        'ticket-manager.status' | translate
+      }}</span>
+      <p class="font-medium">{{ statusLabel() }}</p>
+    </div>
+    <div>
+      <span class="text-sm text-gray-500">{{
+        'ticket-manager.incident_date' | translate
+      }}</span>
+      <p class="font-medium">
+        {{ incidentDate() ? formatDate(incidentDate()) : '—' }}
+      </p>
+    </div>
+    <div>
+      <span class="text-sm text-gray-500">{{
+        'ticket-manager.created_at' | translate
+      }}</span>
+      <p class="font-medium">
+        {{ formatDate(createdAt()) }}
+      </p>
+    </div>
+  </div>
+
+  @if (ticket().location) {
+  <div class="mb-4">
+    <span class="text-sm text-gray-500">{{
+      'ticket-manager.location' | translate
+    }}</span>
+    <p>{{ ticket().location }}</p>
+  </div>
+  }
+
+  <div class="mb-4">
+    <span class="text-sm text-gray-500">{{
+      'ticket-manager.description' | translate
+    }}</span>
+    <p class="whitespace-pre-wrap">{{ ticket().description }}</p>
+  </div>
+
+  <div>
+    <span class="text-sm text-gray-500">{{
+      'ticket-manager.photo' | translate
+    }}</span>
+    @if (photoBlobUrl()) {
+    <img
+      [src]="photoBlobUrl()"
+      alt="ticket photo"
+      class="mt-2 max-w-full max-h-96 rounded border"
+    />
+    } @else {
+    <p class="text-gray-400 italic">
+      {{ 'ticket-manager.no_photo' | translate }}
+    </p>
+    }
+  </div>
+</div>

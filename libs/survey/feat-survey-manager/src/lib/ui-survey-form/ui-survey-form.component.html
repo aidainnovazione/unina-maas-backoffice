@@ -1,0 +1,145 @@
+<form
+  class="flex flex-col gap-4 w-full p-4 rounded bg-primary-rest"
+  [formGroup]="surveyForm()!"
+>
+  <div class="flex flex-row items-center justify-between w-full">
+    <div class="text-primary text-xl font-semibold">
+      {{ titleKey()! | translate }}
+    </div>
+
+    <div class="flex items-center justify-end gap-4">
+      @if (!editing()) { @if (originalSurveyId()) {
+      <ui-button
+        [label]="'common.edit'"
+        btnStyle="border-secondary text-primary"
+        (click)="edit.emit()"
+      ></ui-button>
+      } @else {
+      <ui-button
+        [label]="'common.save'"
+        btnStyle="border-brand bg-brand-rest text-onBrand hover:bg-brand-hover"
+        (click)="save.emit()"
+      ></ui-button>
+      } } @if (editing()) {
+      <ui-button
+        [label]="'common.cancel'"
+        btnStyle="border-secondary text-primary"
+        (click)="cancel.emit()"
+      ></ui-button>
+      <ui-button
+        [label]="'common.save'"
+        btnStyle="border-brand bg-brand-rest text-onBrand hover:bg-brand-hover"
+        (click)="save.emit()"
+      ></ui-button>
+      }
+    </div>
+  </div>
+  <div class="flex gap-4">
+    <div class="flex flex-col flex-1 gap-1">
+      <label class="text-sm text-primary font-semibold mb-1">{{
+        'survey.active' | translate
+      }}</label>
+      <label class="flex items-center gap-3 cursor-pointer">
+        <div class="relative">
+          <input
+            id="active"
+            type="checkbox"
+            formControlName="active"
+            class="sr-only peer"
+          />
+          <div
+            class="w-10 h-5 bg-secondary rounded-full peer-checked:bg-brand-rest transition-colors border border-secondary"
+          ></div>
+          <div
+            class="absolute left-0 top-0 mt-0.5 ml-0.5 w-4 h-4 bg-white rounded-full shadow border border-secondary peer-checked:translate-x-5 peer-checked:border-transparent transition-transform"
+          ></div>
+        </div>
+        <span class="text-sm text-primary">{{
+          surveyForm()!.get('active')?.value
+            ? ('common.on' | translate)
+            : ('common.off' | translate)
+        }}</span>
+      </label>
+    </div>
+    <div class="flex flex-col flex-1 gap-1">
+      <label for="name" class="text-sm text-primary font-semibold">
+        {{ 'survey.name' | translate }}
+      </label>
+      <input
+        id="name"
+        type="text"
+        class="input"
+        formControlName="name"
+        placeholder="{{ 'survey.name' | translate }}"
+        class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+      />
+    </div>
+    <div class="flex flex-col flex-1 gap-1">
+      <label for="startDate" class="text-sm text-primary font-semibold">
+        {{ 'survey.startDate' | translate }}
+      </label>
+      <input
+        id="startDate"
+        type="date"
+        class="input"
+        formControlName="startDate"
+        placeholder="{{ 'survey.startDate' | translate }}"
+        class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+      />
+    </div>
+    <div class="flex flex-col flex-1 gap-1">
+      <label for="endDate" class="text-sm text-primary font-semibold">
+        {{ 'survey.endDate' | translate }}
+      </label>
+      <input
+        id="endDate"
+        type="date"
+        class="input"
+        formControlName="endDate"
+        placeholder="{{ 'survey.endDate' | translate }}"
+        class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+      />
+    </div>
+  </div>
+  <div class="flex gap-4">
+    <div class="flex flex-col flex-1 gap-1">
+      <label for="studentPercentage" class="text-sm text-primary font-semibold">
+        {{ 'survey.studentPercentage' | translate }}
+      </label>
+      <input
+        id="studentPercentage"
+        type="number"
+        class="input"
+        formControlName="studentPercentage"
+        placeholder="{{ 'survey.studentPercentage' | translate }}"
+        class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+      />
+    </div>
+    <div class="flex flex-col flex-1 gap-1">
+      <label for="surveyLinkIt" class="text-sm text-primary font-semibold">
+        {{ 'survey.surveyLinkIt' | translate }}
+      </label>
+      <input
+        id="surveyLinkIt"
+        type="text"
+        class="input"
+        formControlName="surveyLinkIt"
+        placeholder="{{ 'survey.surveyLinkIt' | translate }}"
+        class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+      />
+    </div>
+    <div class="flex flex-col flex-1 gap-1">
+      <label for="surveyLinkEn" class="text-sm text-primary font-semibold">
+        {{ 'survey.surveyLinkEn' | translate }}
+      </label>
+      <input
+        id="surveyLinkEn"
+        type="text"
+        class="input"
+        formControlName="surveyLinkEn"
+        placeholder="{{ 'survey.surveyLinkEn' | translate }}"
+        class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-48 rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+      />
+    </div>
+  </div>
+</form>

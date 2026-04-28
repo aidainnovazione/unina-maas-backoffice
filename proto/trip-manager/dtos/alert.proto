@@ -1,0 +1,105 @@
+syntax = "proto3";
+
+package alert;
+
+option go_package = "libs/pb";
+
+import "google/protobuf/timestamp.proto";
+
+
+message Alert {
+    string id = 1;
+    string title = 2;
+    string question = 3;
+    string description = 4;
+    google.protobuf.Timestamp start_date = 5;
+    google.protobuf.Timestamp end_date = 6;
+    string name_link_button = 7;
+    map<string, string> alert_links = 8;
+    bool active = 9;
+    repeated string read_by = 10;
+    string username = 11;
+    string tenant = 12;
+    google.protobuf.Timestamp created_at = 13;
+    google.protobuf.Timestamp updated_at = 14;
+}
+
+message CreateAlertRequest {
+    string title = 1;
+    string question = 2;
+    string description = 3;
+    google.protobuf.Timestamp start_date = 4;
+    google.protobuf.Timestamp end_date = 5;
+    string name_link_button = 6;
+    map<string, string> alert_links = 7;
+    bool active = 8;
+    string username = 9;
+    string tenant = 10;
+}
+
+message CreateAlertResponse {
+  Alert alert = 1;
+}
+
+message GetAlertRequest {
+    string id = 1;
+    string username = 2;
+    string tenant = 3;
+}
+
+message GetAlertResponse {
+    Alert alert = 1;
+}
+
+message ListAlertsRequest {
+    string username = 1;
+    string tenant = 2;
+}
+
+message ListAlertsResponse {
+    repeated Alert alerts = 1;
+}
+
+message UpdateAlertRequest {
+    string id = 1;
+    string title = 2;
+    string question = 3;
+    string description = 4;
+    google.protobuf.Timestamp start_date = 5;
+    google.protobuf.Timestamp end_date = 6;
+    string name_link_button = 7;
+    map<string, string> alert_links = 8;
+    bool active = 9;
+    string username = 10;
+    string tenant = 11;
+}
+
+message UpdateAlertResponse {
+    Alert alert = 1;
+}
+
+message DeleteAlertRequest {
+    string id = 1;
+    string username = 2;
+    string tenant = 3;
+}
+
+message DeleteAlertResponse {}
+
+message GetActiveAlertsRequest {
+    string tenant = 1;
+}
+
+message GetActiveAlertsResponse {
+    repeated Alert alerts = 1;
+}
+
+message MarkAlertAsReadRequest {
+    string id = 1;
+    string username = 2;
+    string tenant = 3;
+}
+
+message MarkAlertAsReadResponse {
+    Alert alert = 1;
+}

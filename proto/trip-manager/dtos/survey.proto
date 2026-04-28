@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package survey;
+
+option go_package = "libs/pb";
+
+import "google/protobuf/timestamp.proto";
+
+enum SurveyType {
+    SURVEY_TYPE_UNSPECIFIED = 0;
+    SURVEY_TYPE_POST_TRIP = 1;
+    SURVEY_TYPE_GENERIC = 2;
+}
+
+message Survey {
+    string id = 1;
+    string name = 2;
+    google.protobuf.Timestamp start_date = 3;
+    google.protobuf.Timestamp end_date = 4;
+    int32 student_percentage = 5;
+    map<string, string> survey_links = 6;
+    bool active = 7;
+    string username = 8;
+    string tenant = 9;
+    SurveyType type = 10;
+    google.protobuf.Timestamp created_at = 11;
+    google.protobuf.Timestamp updated_at = 12;
+}
+
+message CreateSurveyRequest {
+    string name = 1;
+    google.protobuf.Timestamp start_date = 2;
+    google.protobuf.Timestamp end_date = 3;
+    int32 student_percentage = 4;
+    map<string, string> survey_links = 5;
+    bool active = 6;
+    string username = 7;
+    string tenant = 8;
+    SurveyType type = 9;
+}
+
+message CreateSurveyResponse {
+  Survey survey = 1;
+}
+
+message GetSurveyRequest {
+    string id = 1;
+    string username = 2;
+    string tenant = 3;
+}
+
+message GetSurveyResponse {
+    Survey survey = 1;
+}
+
+message ListSurveysRequest {
+    string username = 1;
+    string tenant = 2;
+}
+
+message ListSurveysResponse {
+    repeated Survey surveys = 1;
+}
+
+message UpdateSurveyRequest {
+    string id = 1;
+    string name = 2;
+    google.protobuf.Timestamp start_date = 3;
+    google.protobuf.Timestamp end_date = 4;
+    int32 student_percentage = 5;
+    map<string, string> survey_links = 6;
+    bool active = 7;
+    string username = 8;
+    string tenant = 9;
+    SurveyType type = 10;
+}
+
+message UpdateSurveyResponse {
+    Survey survey = 1;
+}
+
+message DeleteSurveyRequest {
+    string id = 1;
+    string username = 2;
+    string tenant = 3;
+}
+
+message DeleteSurveyResponse {}
+
+message GetActiveSurveysRequest {
+    string tenant = 1;
+}
+
+message GetActiveSurveysResponse {
+    repeated Survey surveys = 1;
+}

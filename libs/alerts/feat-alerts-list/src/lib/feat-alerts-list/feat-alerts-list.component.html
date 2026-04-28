@@ -1,0 +1,13 @@
+<div class="p-4 flex flex-col h-full w-full">
+  <div class="flex-grow h-[calc(100%-60px)]">
+    <ui-alerts-table
+      [alerts]="alertList()"
+      [isLoading]="isLoading()"
+      (newAlert)="createAlert($event)"
+      (editAlert)="updateAlert($event)"
+      (toggleActive)="updateAlert($event)"
+      (deleteAlert)="deleteAlert($event)"
+      (refreshClick)="loadAlerts()"
+    ></ui-alerts-table>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package alert;
+
+option go_package = "libs/pb";
+
+import "google/api/annotations.proto";
+
+import "trip-manager/dtos/alert.proto";
+
+service AlertService {
+    rpc CreateAlert (CreateAlertRequest) returns (CreateAlertResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/alert"
+            body: "*"
+        };
+    }
+    rpc GetAlert (GetAlertRequest) returns (GetAlertResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/alert/{id}"
+        };
+    }
+    rpc ListAlerts (ListAlertsRequest) returns (ListAlertsResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/alerts"
+        };
+    }
+
+    rpc UpdateAlert (UpdateAlertRequest) returns (UpdateAlertResponse) {
+        option (google.api.http) = {
+            put: "/api/v1/alert/{id}"
+            body: "*"
+        };
+    }
+
+    rpc MarkAlertAsRead (MarkAlertAsReadRequest) returns (MarkAlertAsReadResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/alert/{id}/read"
+        };
+    }
+
+    rpc DeleteAlert (DeleteAlertRequest) returns (DeleteAlertResponse) {
+        option (google.api.http) = {
+            delete: "/api/v1/alert/{id}"
+        };
+    }
+
+    rpc GetActiveAlerts (GetActiveAlertsRequest) returns (GetActiveAlertsResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/alert/active"
+        };
+    }
+}

@@ -1,0 +1,26 @@
+<div class="relative flex flex-col flex-1 p-4 gap-4">
+  <div class="text-primary text-lg font-semibold">
+    {{ 'otp.build.table' | translate }}
+  </div>
+
+  <!-- Build table -->
+  <div class="w-full h-full">
+    <ui-table-build
+      [builds]="builds.value()"
+      [transitFeeds]="transitFeeds.value()"
+      [isLoading]="builds.isLoading()"
+      (updatedTimeChange)="onUpdatedTimeChange($event)"
+      (refreshClick)="builds.reload()"
+      (createBuild)="createBuild($event)"
+      (editBuild)="updateBuild($event)"
+      (deleteBuild)="deleteBuild($event.id!)"
+      (downloadBuild)="downloadBuild($event)"
+      (startBuildClick)="startBuild($event)"
+      (stopBuildClick)="stopBuild($event)"
+    ></ui-table-build>
+  </div>
+</div>
+
+@if (isDownloading()) {
+<ui-popup-loader [uploadProgress]="downloadProgress()"></ui-popup-loader>
+}

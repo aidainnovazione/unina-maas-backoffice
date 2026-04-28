@@ -1,0 +1,13 @@
+<div class="flex flex-col gap-4 flex-1 p-4">
+  @for (survey of surveyTypes; track survey.type) {
+  <ui-survey-form
+    [surveyForm]="survey.form"
+    [titleKey]="survey.titleKey"
+    [editing]="survey.editing()"
+    [originalSurveyId]="survey.originalSurveyId()"
+    (save)="onSave(survey)"
+    (edit)="onEdit(survey)"
+    (cancel)="onCancel(survey)"
+  />
+  }
+</div>

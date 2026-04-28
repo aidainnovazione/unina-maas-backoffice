@@ -1,0 +1,78 @@
+<div class="p-4 flex flex-col h-full w-full">
+  <ui-title [titleData]="title"></ui-title>
+
+  <!-- Filter row -->
+  <div class="flex flex-wrap gap-3 mb-4 items-end">
+    <ng-select
+      class="w-48"
+      [items]="operatorOptionsTranslated()"
+      bindLabel="label"
+      bindValue="value"
+      [placeholder]="'ticket-manager.all_operators' | translate"
+      [searchable]="false"
+      [clearable]="true"
+      (change)="onOperatorFilterChange($event)"
+    />
+
+    <ng-select
+      class="w-48"
+      [items]="statusOptionsTranslated()"
+      bindLabel="label"
+      bindValue="value"
+      [placeholder]="'ticket-manager.all_statuses' | translate"
+      [searchable]="false"
+      [clearable]="true"
+      (change)="onStatusFilterChange($event)"
+    />
+
+    <ng-select
+      class="w-48"
+      [items]="typeOptionsTranslated()"
+      bindLabel="label"
+      bindValue="value"
+      [placeholder]="'ticket-manager.all_types' | translate"
+      [searchable]="false"
+      [clearable]="true"
+      (change)="onTypeFilterChange($event)"
+    />
+
+    <ui-date-range-input
+      [placeholder]="'ticket-manager.filter_date_range' | translate"
+      [ngModel]="dateRange()"
+      (ngModelChange)="onDateRangeChange($event)"
+    />
+
+    <ui-button
+      icon="download"
+      [label]="'ticket-manager.export_csv' | translate"
+      btnStyle="border-brand text-brand hover:bg-secondary-hover"
+      (click)="downloadCSV()"
+    />
+
+    <ui-button
+      icon="refresh"
+      [label]="'ticket-manager.refresh' | translate"
+      btnStyle="border-brand text-brand hover:bg-secondary-hover"
+      (click)="loadTickets()"
+    />
+  </div>
+
+  <!-- Grid + Detail panel layout -->
+  <div class="flex gap-4 flex-1 min-h-0">
+    <div class="flex-1 min-h-0">
+      <ag-grid-angular
+        class="w-full h-full"
+        [gridOptions]="gridOptions"
+        [rowData]="tickets()"
+        [loading]="isLoading()"
+        (gridReady)="onGridReady($event)"
+      />
+    </div>
+
+    @if (selectedTicket()) {
+      <div class="w-96 border-l overflow-y-auto">
+        <ui-ticket-detail-panel [ticket]="selectedTicket()!" (closed)="selectedTicket.set(null)" />
+      </div>
+    }
+  </div>
+</div>

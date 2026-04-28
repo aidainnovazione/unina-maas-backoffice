@@ -1,0 +1,97 @@
+syntax = "proto3";
+package ticket_manager;
+option go_package = "internal/ticket-manager/proto/pb;pb";
+
+import "google/protobuf/timestamp.proto";
+
+enum TicketStatus {
+  TICKET_STATUS_UNSPECIFIED = 0;
+  TICKET_STATUS_OPEN = 1;
+  TICKET_STATUS_IN_PROGRESS = 2;
+  TICKET_STATUS_RESOLVED = 3;
+}
+
+enum TicketOperator {
+  TICKET_OPERATOR_UNSPECIFIED = 0;
+  TICKET_OPERATOR_EAV = 1;
+  TICKET_OPERATOR_ANM = 2;
+  TICKET_OPERATOR_TRENITALIA = 3;
+  TICKET_OPERATOR_CTP = 4;
+  TICKET_OPERATOR_CARPOOLING = 5;
+}
+
+enum TicketType {
+  TICKET_TYPE_UNSPECIFIED = 0;
+  TICKET_TYPE_COMPLAINT = 1;
+  TICKET_TYPE_SUGGESTION = 2;
+  TICKET_TYPE_OTHER = 3;
+}
+
+message Ticket {
+  string id = 1;
+  string user_id = 2;
+  TicketOperator operator = 3;
+  TicketType type = 4;
+  google.protobuf.Timestamp incident_date = 5;
+  string location = 6;
+  string description = 7;
+  string photo_url = 8;
+  TicketStatus status = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp updated_at = 11;
+}
+
+message TicketListResponse {
+  repeated Ticket tickets = 1;
+  int32 total = 2;
+}
+
+message TicketResponse {
+  Ticket ticket = 1;
+}
+
+message CreateTicketRequest {
+  TicketOperator operator = 1;
+  TicketType type = 2;
+  google.protobuf.Timestamp incident_date = 3;
+  string location = 4;
+  string description = 5;
+  bytes photo_data = 6;
+  string photo_content_type = 7;
+}
+
+message GetTicketRequest {
+  string id = 1;
+}
+
+message ListUserTicketsRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+}
+
+message ListAllTicketsRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+  TicketOperator operator_filter = 3;
+  TicketStatus status_filter = 4;
+  TicketType type_filter = 5;
+  google.protobuf.Timestamp date_from = 6;
+  google.protobuf.Timestamp date_to = 7;
+}
+
+message UpdateTicketStatusRequest {
+  string id = 1;
+  TicketStatus status = 2;
+}
+
+message ExportTicketsCSVRequest {
+  TicketOperator operator_filter = 1;
+  TicketStatus status_filter = 2;
+  TicketType type_filter = 3;
+  google.protobuf.Timestamp date_from = 4;
+  google.protobuf.Timestamp date_to = 5;
+}
+
+message ExportTicketsCSVResponse {
+  bytes csv_data = 1;
+}

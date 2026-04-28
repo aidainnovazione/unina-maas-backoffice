@@ -1,0 +1,33 @@
+syntax = "proto3";
+package ticket_manager;
+option go_package = "internal/ticket-manager/proto/pb;pb";
+
+import "google/api/annotations.proto";
+import "ticket-manager/dtos/ticket.proto";
+
+service TicketService {
+  rpc CreateTicket (CreateTicketRequest) returns (TicketResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/tickets"
+      body: "*"
+    };
+  }
+  rpc GetTicket (GetTicketRequest) returns (TicketResponse) {
+    option (google.api.http) = { get: "/api/v1/tickets/{id}" };
+  }
+  rpc ListUserTickets (ListUserTicketsRequest) returns (TicketListResponse) {
+    option (google.api.http) = { get: "/api/v1/tickets/mine" };
+  }
+  rpc ListAllTickets (ListAllTicketsRequest) returns (TicketListResponse) {
+    option (google.api.http) = { get: "/api/v1/tickets" };
+  }
+  rpc UpdateTicketStatus (UpdateTicketStatusRequest) returns (TicketResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/tickets/{id}/status"
+      body: "*"
+    };
+  }
+  rpc ExportTicketsCSV (ExportTicketsCSVRequest) returns (ExportTicketsCSVResponse) {
+    option (google.api.http) = { get: "/api/v1/tickets/export" };
+  }
+}

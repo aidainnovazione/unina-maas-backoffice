@@ -1,0 +1,154 @@
+<ui-modal #modal>
+  <form
+    class="flex flex-col gap-4 rounded bg-primary-rest w-[600px] p-4"
+    [formGroup]="alertForm"
+  >
+    <div class="text-primary text-xl font-semibold">
+      @if (mode() === 'edit') {
+      {{ 'alert.editDialog' | translate }}
+      } @else {
+      {{ 'alert.addDialog' | translate }}
+      }
+    </div>
+
+    <div class="flex gap-4">
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="title" class="text-sm text-primary font-semibold">
+          {{ 'alert.title' | translate }}
+        </label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="{{ 'alert.title' | translate }}"
+          class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-full rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+          [class.border-red-500]="alertForm.get('title')?.invalid && alertForm.get('title')?.touched"
+        />
+      </div>
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="question" class="text-sm text-primary font-semibold">
+          {{ 'alert.question' | translate }}
+        </label>
+        <input
+          id="question"
+          type="text"
+          formControlName="question"
+          placeholder="{{ 'alert.question' | translate }}"
+          class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-full rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+          [class.border-red-500]="alertForm.get('question')?.invalid && alertForm.get('question')?.touched"
+        />
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="description" class="text-sm text-primary font-semibold">
+        {{ 'alert.description' | translate }}
+      </label>
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="3"
+        placeholder="{{ 'alert.description' | translate }}"
+        class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary w-full rounded-md border px-2 py-1 text-sm outline-none placeholder:text-sm"
+        [class.border-red-500]="alertForm.get('description')?.invalid && alertForm.get('description')?.touched"
+      ></textarea>
+    </div>
+
+    <div class="flex gap-4">
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="startDate" class="text-sm text-primary font-semibold">
+          {{ 'alert.startDate' | translate }}
+        </label>
+        <input
+          id="startDate"
+          type="date"
+          formControlName="startDate"
+          class="bg-primary-rest border-secondary text-secondary h-7 w-full rounded-md border indent-2 text-sm outline-none"
+          [class.border-red-500]="alertForm.get('startDate')?.invalid && alertForm.get('startDate')?.touched"
+        />
+      </div>
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="endDate" class="text-sm text-primary font-semibold">
+          {{ 'alert.endDate' | translate }}
+        </label>
+        <input
+          id="endDate"
+          type="date"
+          formControlName="endDate"
+          class="bg-primary-rest border-secondary text-secondary h-7 w-full rounded-md border indent-2 text-sm outline-none"
+          [class.border-red-500]="alertForm.get('endDate')?.invalid && alertForm.get('endDate')?.touched"
+        />
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="nameLinkButton" class="text-sm text-primary font-semibold">
+        {{ 'alert.nameLinkButton' | translate }}
+      </label>
+      <input
+        id="nameLinkButton"
+        type="text"
+        formControlName="nameLinkButton"
+        placeholder="{{ 'alert.nameLinkButton' | translate }}"
+        class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-full rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+        [class.border-red-500]="alertForm.get('nameLinkButton')?.invalid && alertForm.get('nameLinkButton')?.touched"
+      />
+    </div>
+
+    <div class="flex gap-4">
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="alertLinkIt" class="text-sm text-primary font-semibold">
+          {{ 'alert.alertLinkIt' | translate }}
+        </label>
+        <input
+          id="alertLinkIt"
+          type="url"
+          formControlName="alertLinkIt"
+          placeholder="https://..."
+          class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-full rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+          [class.border-red-500]="alertForm.get('alertLinkIt')?.invalid && alertForm.get('alertLinkIt')?.touched"
+        />
+      </div>
+      <div class="flex flex-col flex-1 gap-1">
+        <label for="alertLinkEn" class="text-sm text-primary font-semibold">
+          {{ 'alert.alertLinkEn' | translate }}
+        </label>
+        <input
+          id="alertLinkEn"
+          type="url"
+          formControlName="alertLinkEn"
+          placeholder="https://..."
+          class="placeholder:text-tertiary bg-primary-rest border-secondary text-secondary h-7 w-full rounded-md border indent-2 text-sm outline-none placeholder:text-sm"
+          [class.border-red-500]="alertForm.get('alertLinkEn')?.invalid && alertForm.get('alertLinkEn')?.touched"
+        />
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <input
+        id="active"
+        type="checkbox"
+        formControlName="active"
+        class="h-4 w-4"
+      />
+      <label for="active" class="text-sm text-primary font-semibold">
+        {{ 'alert.active' | translate }}
+      </label>
+    </div>
+
+    <div class="flex items-center justify-end gap-4 pt-2">
+      <ui-button
+        [label]="'common.cancel'"
+        btnStyle="border-secondary text-primary"
+        (click)="closeModal()"
+      ></ui-button>
+
+      <ui-button
+        [label]="'common.save'"
+        btnStyle="border-brand bg-brand-rest text-onBrand hover:bg-brand-hover"
+        [isBtnDisabled]="alertForm.invalid"
+        (click)="submit()"
+      ></ui-button>
+    </div>
+  </form>
+</ui-modal>

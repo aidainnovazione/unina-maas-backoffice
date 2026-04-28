@@ -1,0 +1,9 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.active {
+  @apply bg-blue-600 text-white;
+}

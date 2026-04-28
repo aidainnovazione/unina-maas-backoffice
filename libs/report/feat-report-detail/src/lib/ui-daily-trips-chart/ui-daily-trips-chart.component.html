@@ -1,0 +1,31 @@
+<div class="flex items-center justify-between">
+  <input
+    type="month"
+    [value]="
+      month() ? (month()!.length >= 7 ? month()!.slice(0, 7) : month()) : ''
+    "
+    (change)="onMonthInputChange($event)"
+    class="border rounded px-2 py-1"
+  />
+
+  <div class="flex items-center gap-2">
+    <button
+      (click)="onModeToggle('daily')"
+      [class.active]="mode() === 'daily'"
+      class="px-3 py-1 rounded border bg-secondary-selected"
+    >
+      {{ 'report.daily' | translate }}
+    </button>
+    <button
+      (click)="onModeToggle('weekly')"
+      [class.active]="mode() === 'weekly'"
+      class="px-3 py-1 rounded border bg-secondary-selected"
+    >
+      {{ 'report.weekly' | translate }}
+    </button>
+  </div>
+</div>
+
+<div class="flex flex-1">
+  <div echarts [options]="options" class="w-full h-full"></div>
+</div>

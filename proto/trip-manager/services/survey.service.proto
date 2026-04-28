@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package survey;
+
+option go_package = "libs/pb";
+
+import "google/api/annotations.proto";
+
+import "trip-manager/dtos/survey.proto";
+
+service SurveyService {
+    rpc CreateSurvey (CreateSurveyRequest) returns (CreateSurveyResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/survey"
+            body: "*"
+        };
+    }
+    rpc GetSurvey (GetSurveyRequest) returns (GetSurveyResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/survey/{id}"
+        };
+    }
+    rpc ListSurveys (ListSurveysRequest) returns (ListSurveysResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/surveys"
+        };
+    }
+    rpc UpdateSurvey (UpdateSurveyRequest) returns (UpdateSurveyResponse) {
+        option (google.api.http) = {
+            put: "/api/v1/survey/{id}"
+            body: "*"
+        };
+    }
+
+    rpc DeleteSurvey (DeleteSurveyRequest) returns (DeleteSurveyResponse) {
+        option (google.api.http) = {
+            delete: "/api/v1/survey/{id}"
+        };
+    }
+
+    rpc GetActiveSurveys (GetActiveSurveysRequest) returns (GetActiveSurveysResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/survey/active"
+        };
+    }
+}
